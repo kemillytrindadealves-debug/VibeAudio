@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock 'n' Roll - Universo Musical</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Ícones modernos (FontAwesome) -->
+    <script src="https://fontawesome.com" crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <!-- Cabeçalho / Barra de Navegação -->
+    <header class="navbar">
+        <div class="logo">🎵 UniversoMusical</div>
+        <nav>
+            <a href="index.html">Início</a>
+            <a href="#comentarios">Debates</a>
+        </nav>
+        <div class="usuario-perfil" id="userProfile">
+            <button class="btn-login" onclick="simularLogin()">Entrar / Registrar</button>
+        </div>
+    </header>
+
+    <main class="conteudo-principal">
+        <!-- Banner e Título -->
+        <section class="banner-genero">
+            <h1>Rock 'n' Roll</h1>
+            <p class="subtitulo">A história, a rebeldia e a evolução do ritmo que mudou o mundo.</p>
+            
+            <!-- Barra de Ações Sociais Rápidas -->
+            <div class="acoes-sociais">
+                <button class="btn-acao" id="btnCurtir" onclick="computarAcao('curtir')">
+                    ❤️ <span id="txtCurtir">Curtir</span> (<span id="numCurtidas">142</span>)
+                </button>
+                <button class="btn-acao" id="btnSeguir" onclick="computarAcao('seguir')">
+                    ➕ <span id="txtSeguir">Seguir Gênero</span>
+                </button>
+                <button class="btn-acao" onclick="copiarLink()">
+                    🔗 <span id="txtCopiar">Copiar Link</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Painel de Votação/Opinião da Comunidade -->
+        <section class="painel-votos">
+            <h3>Qual a sua opinião sobre a relevância atual do Rock?</h3>
+            <div class="opcoes-voto">
+                <button class="btn-voto" onclick="votar(1)">🔥 Ainda é o maior de todos! (<span id="voto1">84</span>)</button>
+                <button class="btn-voto" onclick="votar(2)">🎸 Tornou-se um gênero de nicho. (<span id="voto2">42</span>)</button>
+                <button class="btn-voto" onclick="votar(3)">📻 Ficou no passado. (<span id="voto3">12</span>)</button>
+            </div>
+        </section>
+
+        <!-- Texto Informativo -->
+        <article class="artigo-texto">
+            <p>O Rock surgiu nos Estados Unidos na década de 1950, misturando as raízes do Blues, Country e R&B. Mais do que um estilo musical, tornou-se um movimento cultural...</p>
+            <!-- Playlist Incorporada do Spotify -->
+            <div class="player-musica">
+                <iframe src="https://spotify.com" width="100%" height="352" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            </div>
+        </article>
+
+        <!-- Seção de Comentários e Fórum de Discussão -->
+        <section class="secao-comentarios" id="comentarios">
+            <h2>Conversações e Opiniões (<span id="totalComentarios">2</span>)</h2>
+            
+            <!-- Caixa para Escrever Comentário -->
+            <div class="caixa-criar-comentario">
+                <textarea id="novoComentario" placeholder="Deixe sua opinião divergente ou adicione conhecimento..."></textarea>
+                <button class="btn-enviar" onclick="adicionarComentario()">Publicar Opinião</button>
+            </div>
+
+            <!-- Lista de Comentários (Simulação Avançada) -->
+            <div class="lista-comentarios" id="areaComentarios">
+                
+                <!-- Comentário 1 -->
+                <div class="comentario-card">
+                    <div class="comentario-header">
+                        <span class="user-badge especialista">Especialista</span>
+                        <strong>Alexandre_Vanz</strong>
+                        <span class="data-post">Há 2 horas</span>
+                    </div>
+                    <p class="comentario-corpo">O rock não morreu, ele apenas voltou para o underground, que é de onde ele nunca deveria ter saído.</p>
+                    <div class="comentario-footer">
+                        <button class="btn-sub-acao" onclick="votarComentario(this)">▲ Concordar (18)</button>
+                        <button class="btn-sub-acao" onclick="votarComentario(this)">▼ Discordar (2)</button>
+                        <button class="btn-sub-acao" onclick="mostrarCaixaResposta('reply-1')">💬 Responder</button>
+                    </div>
+                    
+                    <!-- Resposta em Árvore (Aninhada) -->
+                    <div class="respostas-container">
+                        <div class="comentario-card resposta">
+                            <div class="comentario-header">
+                                <strong>Beatriz_Musica</strong>
+                                <span class="data-post">Há 1 hora</span>
+                            </div>
+                            <p class="comentario-corpo">Discordo totalmente! O rock precisa de grandes estádios e visibilidade para inspirar novos garotos a pegarem em guitarras.</p>
+                            <div class="comentario-footer">
+                                <button class="btn-sub-acao">▲ Concordar (5)</button>
+                                <button class="btn-sub-acao">▼ Discordar (12)</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+
+    
+</body>
+
+<script src="script.js"></script>
+</html>
